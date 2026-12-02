@@ -52,15 +52,81 @@
   document.querySelector('#ask-close').onclick = () => panel.close();
   panel.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => { opener = null; panel.close(); }));
 
+  function appendInline(element, text) {
+    const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    parts.forEach((part, index) => {
+      if (index % 2 === 0) {
+        element.append(part);
+        return;
+      }
+      const bold = part.startsWith('**');
+      const span = document.createElement(bold ? 'strong' : 'code');
+      span.textContent = bold ? part.slice(2, -2) : part.slice(1, -1);
+      element.append(span);
+    });
+  }
+
+  function tableCells(line = '') {
+    return line.includes('|')
+      ? line.trim().replace(/^\||\|$/g, '').split('|').map(cell => cell.trim())
+      : [];
+  }
+
+  function renderAnswer(element, message) {
+    const lines = message.split(/\r?\n/);
+    for (let index = 0; index < lines.length; index++) {
+      const line = lines[index].trim();
+      if (!line) continue;
+      const headings = tableCells(line);
+      const divider = tableCells(lines[index + 1]);
+      if (headings.length > 1 && divider.length === headings.length &&
+          divider.every(cell => /^:?-{3,}:?$/.test(cell))) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'ask-table';
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute('role', 'region');
+        wrapper.setAttribute('aria-label', 'Scrollable answer table');
+        const table = document.createElement('table');
+        const header = table.createTHead().insertRow();
+        for (const heading of headings) {
+          const cell = document.createElement('th');
+          cell.scope = 'col';
+          appendInline(cell, heading);
+          header.append(cell);
+        }
+        const body = table.createTBody();
+        index += 1;
+        let values = tableCells(lines[index + 1]);
+        while (values.length === headings.length) {
+          const row = body.insertRow();
+          values.forEach(value => appendInline(row.insertCell(), value));
+          index += 1;
+          values = tableCells(lines[index + 1]);
+        }
+        wrapper.append(table);
+        element.append(wrapper);
+      } else {
+        const paragraph = document.createElement('p');
+        appendInline(paragraph, line.replace(/^#{1,6}\s+/, ''));
+        element.append(paragraph);
+      }
+    }
+  }
+
   function append(speaker, message) {
-    const line = document.createElement('p');
+    const isQuestion = speaker === 'You';
+    const entry = document.createElement(isQuestion ? 'p' : 'div');
     const label = document.createElement('strong');
+    label.className = 'ask-speaker';
     label.textContent = speaker;
     log.querySelector('.ask-welcome')?.remove();
-    line.className = speaker === 'You' ? 'ask-user' : 'ask-answer';
-    line.append(label, message);
-    log.append(line);
-    log.scrollTop = log.scrollHeight;
+    entry.className = isQuestion ? 'ask-user' : 'ask-answer';
+    entry.append(label);
+    if (isQuestion) entry.append(message);
+    else renderAnswer(entry, message);
+    log.append(entry);
+    if (isQuestion) log.scrollTop = log.scrollHeight;
+    else log.scrollTop += entry.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
   }
 
   let previous;
@@ -94,7 +160,7 @@
     } finally {
       clearTimeout(timeout);
       input.disabled = form.querySelector('button').disabled = false;
-      if (panel.open && panel.contains(document.activeElement)) input.focus();
+      if (panel.open && panel.contains(document.activeElement)) input.focus({preventScroll: true});
     }
   };
 })();
