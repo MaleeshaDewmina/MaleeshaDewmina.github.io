@@ -32,7 +32,6 @@
 .ask-compose { display: flex; gap: .4rem; }
 #ask-question { flex: 1; min-width: 0; padding: .65rem; font: inherit; font-size: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--muted); border-radius: .7rem; }
 #ask-form button { padding: .5rem .85rem; }
-#ask-form small { display: block; margin: .4rem 0; color: var(--subtle); font-size: .74rem; }
 #ask-panel nav { display: flex; align-items: center; gap: .6rem; padding-block: .55rem; border-top: 1px solid var(--line); font-size: .85rem; }
 #ask-panel nav a { color: var(--text); text-decoration: underline; text-underline-offset: .18em; }
 @media (max-width: 640px) {
@@ -48,4 +47,4 @@
 .ask-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
 .ask-table th, .ask-table td { min-width: 7rem; padding: .5rem .65rem; border: 1px solid var(--line); vertical-align: top; }
 .ask-table th { background: var(--surface-soft); }
-#ask-form { padding-top: .45rem; border-top: 1px solid var(--line); }
+#ask-form { padding-block: .55rem; border-top: 1px solid var(--line); }

@@ -129,13 +129,34 @@
     else log.scrollTop += entry.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
   }
 
+  function introductionReply(question) {
+    const text = question.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/^(?:(?:hi|hey|hello) )?(?:how are you(?: doing)?|how are things|hows it going|whats up)$/.test(text)) {
+      return 'Thanks for asking! What would you like to know about Maleesha’s work?';
+    }
+    if (/^(?:hi|hey|hello|good morning|good afternoon|good evening)(?: there)?$/.test(text)) {
+      return 'Hi! What would you like to know about Maleesha’s projects or experience?';
+    }
+    if (/^(?:what(?: is|s) this(?: (?:ai|chat|assistant|chatbot|bot))?|who are you|what are you|what can you (?:do|help me with)|how (?:can you help|does this (?:ai|chat|assistant|chatbot) work))$/.test(text)) {
+      return 'I’m Maleesha’s portfolio assistant. Ask me about his projects, skills, or experience. Try “What did he build with EduMind AI?”';
+    }
+  }
+
   let previous;
   form.onsubmit = async event => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question || input.disabled || !endpoint) return;
-    input.disabled = form.querySelector('button').disabled = true;
     append('You', question);
+    const reply = introductionReply(question);
+    if (reply) {
+      append('Assistant', reply);
+      input.value = '';
+      status.textContent = '';
+      input.focus({preventScroll: true});
+      return;
+    }
+    input.disabled = form.querySelector('button').disabled = true;
     status.textContent = 'Thinking…';
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 24000);
