@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="project-mockups.css?v=3">
   <link rel="stylesheet" href="project-editorial-covers.css?v=2">
   <link rel="stylesheet" href="coursework-polish.css?v=1">
-  <link rel="stylesheet" href="assistant/chat.css">
+  <link rel="stylesheet" href="assistant/chat.css?v=2">
   <meta name="portfolio-chat-endpoint" content="https://ask-maleesha.maleeshadewmina.workers.dev/chat">
   <title>Maleesha Perera — Software, Creativity & Curiosity</title>
 </head>
@@ -96,6 +96,10 @@
             <span class="visually-hidden">Code with purpose. Create with curiosity.</span>
           </h1>
           <p class="hero-intro">I’m a Software Engineering undergraduate from Sri Lanka who loves understanding how things work and building useful things along the way. Welcome to the projects, interests and experiences shaping my journey.</p>
+          <div id="ask-invite" hidden>
+            <button id="ask-hero" type="button" aria-haspopup="dialog" aria-controls="ask-panel"><span class="ask-symbol"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A8 8 0 1 1 20 11Z"/><path d="M8 10h8m-8 4h5"/></svg></span>Ask about my work</button>
+            <button id="ask-example" type="button" aria-haspopup="dialog" aria-controls="ask-panel">What did you build with EduMind AI?</button>
+          </div>
           <div class="hero-buttons">
             <a class="button button-lime" href="#featured">Explore my work <span class="button-arrow" aria-hidden="true"><svg class="external-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
             <a class="button button-outline" href="Maleesha_Perera_Modern_Creative_CV.pdf" target="_blank" rel="noopener noreferrer">View my CV <span aria-hidden="true"><svg class="external-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
@@ -424,15 +428,14 @@
   <script src="portfolio-v3.js?v=5" defer></script>
   <script src="project-mockups.js?v=4" defer></script>
   <script src="project-editorial-covers.js?v=5" defer></script>
-  <button id="ask-launch" type="button" aria-haspopup="dialog" aria-controls="ask-panel" hidden>Ask Maleesha</button>
+  <button id="ask-launch" type="button" aria-haspopup="dialog" aria-controls="ask-panel" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A8 8 0 1 1 20 11Z"/><path d="M8 10h8m-8 4h5"/></svg> Ask AI</button>
   <dialog id="ask-panel" aria-labelledby="ask-title">
-    <header><h2 id="ask-title">Ask Maleesha</h2><button type="button" id="ask-close" aria-label="Close chat">×</button></header>
-    <p>Explore Maleesha’s projects and experience.</p>
-    <nav aria-label="Portfolio shortcuts"><a href="Maleesha_Perera_Modern_Creative_CV.pdf" download>Download CV</a><a href="#projects">View projects</a><a href="#contact">Contact me</a></nav>
-    <div id="ask-log" role="log" aria-label="Conversation"></div>
-    <form id="ask-form"><label for="ask-question">Your question</label><input id="ask-question" required maxlength="500" placeholder="How was EduMind AI tested?"><small>Questions are sent to Groq for an AI-generated reply.</small><button type="submit">Ask</button></form>
+    <header><h2 id="ask-title"><span class="ask-symbol"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A8 8 0 1 1 20 11Z"/><path d="M8 10h8m-8 4h5"/></svg></span>Ask Maleesha</h2><button type="button" id="ask-close" aria-label="Close chat">×</button></header>
+    <div id="ask-log" role="log" aria-label="Conversation"><p class="ask-welcome">What would you like to know about my projects or experience?</p></div>
     <p id="ask-status" role="status"></p>
+    <form id="ask-form"><label class="visually-hidden" for="ask-question">Your question</label><div class="ask-compose"><input id="ask-question" required maxlength="500" placeholder="Ask about my work…"><button type="submit">Send</button></div><small>AI replies powered by Groq. Your question is sent to Groq.</small></form>
+    <nav aria-label="Portfolio shortcuts"><a href="Maleesha_Perera_Modern_Creative_CV.pdf" download>CV</a><span aria-hidden="true">·</span><a href="#projects">Projects</a><span aria-hidden="true">·</span><a href="#contact">Contact</a></nav>
   </dialog>
-  <script src="assistant/chat.js" defer></script>
+  <script src="assistant/chat.js?v=2" defer></script>
 </body>
 </html>
