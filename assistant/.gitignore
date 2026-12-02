@@ -1,0 +1,4 @@
+projects.generated.json
+.dev.vars*
+.wrangler/
+node_modules/

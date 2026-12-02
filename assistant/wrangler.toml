@@ -1,0 +1,16 @@
+name = "ask-maleesha"
+main = "worker.mjs"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[vars]
+PORTFOLIO_ORIGIN = "https://maleeshadewmina.github.io"
+
+[[ratelimits]]
+name = "CHAT_LIMIT"
+namespace_id = "14703"
+simple = { limit = 6, period = 60 }
+
+[build]
+command = "node build-context.mjs"
+cwd = "."
