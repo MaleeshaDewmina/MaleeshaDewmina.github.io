@@ -44,6 +44,14 @@
     window.setTimeout(() => card.classList.remove('project-attention'), 1600);
   }
 
+  $('#ask-log')?.addEventListener('click', event => {
+    const link = event.target.closest('a[data-project-jump]');
+    if (!link) return;
+    event.preventDefault();
+    document.getElementById('ask-panel').close();
+    jumpToProject(Number(link.dataset.projectJump));
+  });
+
   const caseStudies = {
     edumind: {
       pi:0,kind:'01 / AI + EDUCATION',title:'EduMind AI',

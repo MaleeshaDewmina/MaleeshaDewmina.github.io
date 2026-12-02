@@ -39,3 +39,16 @@
 .ask-table th, .ask-table td { min-width: 7rem; padding: .5rem .65rem; border: 1px solid var(--line); vertical-align: top; }
 .ask-table th { background: var(--surface-soft); }
 #ask-form { padding-block: .55rem; border-top: 1px solid var(--line); }
+
+.ask-starters, .ask-project-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .6rem; }
+.ask-starters[hidden] { display: none; }
+.ask-starters button, .ask-project-links a {
+  font: inherit; font-size: .85rem; text-align: left; color: var(--text);
+  background: var(--surface-soft); border: 1px solid var(--line); border-radius: .7rem;
+  padding: .5rem .65rem; cursor: pointer;
+}
+.ask-project-links a, .ask-project-summary a, .ask-table a { color: var(--text); text-decoration: underline; }
+.ask-project-summary { list-style: none; margin: .2rem 0 0; padding: 0; }
+.ask-project-summary li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.ask-project-summary a { font-weight: 700; }
+.ask-project-summary small { display: block; margin: .15rem 0; color: var(--subtle); }

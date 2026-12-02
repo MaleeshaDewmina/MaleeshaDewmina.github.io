@@ -24,7 +24,7 @@
   });
   panel.addEventListener('close', () => {
     launch.hidden = false;
-    if (restoreLauncherFocus) launch.focus({preventScroll: true});
+    if (restoreLauncherFocus && !document.activeElement.closest('.project-card')) launch.focus({preventScroll: true});
     restoreLauncherFocus = true;
   });
   document.querySelector('#ask-close').onclick = () => panel.close();
@@ -32,6 +32,73 @@
     restoreLauncherFocus = false;
     panel.close();
   }));
+
+  const starters = log.querySelector('.ask-starters');
+  starters.hidden = !endpoint;
+  starters.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || input.disabled) return;
+    input.value = button.textContent;
+    form.requestSubmit();
+  });
+
+  const projects = window.PORTFOLIO_PROJECTS || [];
+
+  function projectLink(index, label) {
+    const link = document.createElement('a');
+    link.href = '#projects';
+    link.dataset.projectJump = index;
+    link.textContent = label;
+    return link;
+  }
+
+  function normalize(text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function appendProjectLinks(entry, message) {
+    const text = ' ' + normalize(message) + ' ';
+    const aliases = {
+      'EduMind AI': 'edumind',
+      'HealthTrack Pro': 'healthtrack',
+      'SmartMed Pharmacy ERP': 'smartmed',
+      'Smart Route Management & Scheduling': 'srmss',
+      'Dream Book Shop — Data Analysis': 'dream book shop'
+    };
+    const matches = projects.flatMap((project, index) => {
+      const names = [normalize(project.title), aliases[project.title]];
+      return names.some(name => name && text.includes(' ' + name + ' ')) ? [index] : [];
+    });
+    if (!matches.length) return;
+    const links = document.createElement('div');
+    links.className = 'ask-project-links';
+    matches.forEach(index => links.append(projectLink(index, 'View ' + projects[index].title)));
+    entry.append(links);
+  }
+
+  function portfolioSummary(asTable) {
+    const rows = projects.map((project, index) => ({
+      index, title: project.title, stack: project.tags.join(', '),
+      highlight: project.highlights?.[0] || project.desc
+    }));
+    const summary = document.createElement(asTable ? 'div' : 'ul');
+    if (asTable) {
+      const lines = ['| Project | Technologies | Highlight |', '| --- | --- | --- |',
+        ...rows.map(row => '| ' + [row.title, row.stack, row.highlight].map(value => value.replaceAll('|', '/')).join(' | ') + ' |')];
+      renderAnswer(summary, lines.join('\n'));
+      summary.querySelectorAll('tbody tr').forEach((tr, index) => tr.cells[0].replaceChildren(projectLink(index, rows[index].title)));
+    } else {
+      summary.className = 'ask-project-summary';
+      for (const row of rows) {
+        const item = document.createElement('li');
+        const tech = document.createElement('small');
+        tech.textContent = row.stack;
+        item.append(projectLink(row.index, row.title), tech, row.highlight);
+        summary.append(item);
+      }
+    }
+    return summary;
+  }
 
   function appendInline(element, text) {
     const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -94,17 +161,21 @@
     }
   }
 
-  function append(speaker, message) {
+  function append(speaker, message, question = '') {
     const isQuestion = speaker === 'You';
     const entry = document.createElement(isQuestion ? 'p' : 'div');
     const label = document.createElement('strong');
     label.className = 'ask-speaker';
     label.textContent = speaker;
     log.querySelector('.ask-welcome')?.remove();
+    starters.remove();
     entry.className = isQuestion ? 'ask-user' : 'ask-answer';
     entry.append(label);
     if (isQuestion) entry.append(message);
-    else renderAnswer(entry, message);
+    else if (typeof message === 'string') {
+      renderAnswer(entry, message);
+      appendProjectLinks(entry, message + ' ' + question);
+    } else entry.append(message);
     log.append(entry);
     if (isQuestion) log.scrollTop = log.scrollHeight;
     else log.scrollTop += entry.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
@@ -129,7 +200,10 @@
     const question = input.value.trim();
     if (!question || input.disabled || !endpoint) return;
     append('You', question);
-    const reply = introductionReply(question);
+    const normalizedQuestion = normalize(question);
+    const broadSummary = /\b(?:all (?:of )?(?:(?:his|your|the|maleesha s) )?(?:work|projects)|(?:summari[sz]e|summary|overview|list)\b.*\b(?:his|your|the|maleesha s) (?:work|projects))\b/.test(normalizedQuestion) || /^(?:what projects (?:has|did) (?:maleesha|he|you) (?:built|build|worked on|work on)|(?:list|summarize|summarise) (?:the )?projects)$/.test(normalizedQuestion);
+    const reply = introductionReply(question) || (broadSummary && projects.length
+      ? portfolioSummary(/\b(?:table|grid|comparison|compare)\b/.test(normalizedQuestion)) : null);
     if (reply) {
       append('Assistant', reply);
       input.value = '';
@@ -153,7 +227,7 @@
       if (!response.ok) throw new Error();
       const { answer } = await response.json();
       if (typeof answer !== 'string' || !answer.trim()) throw new Error();
-      append('Assistant', answer);
+      append('Assistant', answer, question);
       previous = { question, answer: answer.slice(0, 1500) };
       input.value = '';
       status.textContent = '';
