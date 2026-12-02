@@ -1,0 +1,24 @@
+#ask-launch, #ask-form button {
+  background: #194c39; color: white; border: 0; border-radius: 2rem;
+  padding: .65rem 1rem; font: inherit; font-weight: 600; cursor: pointer;
+}
+#ask-launch { position: fixed; bottom: max(1rem, env(safe-area-inset-bottom)); left: 1rem; z-index: 50; }
+#ask-panel {
+  box-sizing: border-box; position: fixed; inset: auto auto 1rem 1rem; margin: 0;
+  width: min(25rem, calc(100vw - 2rem)); max-height: 86vh; max-height: 86dvh;
+  padding: 1.2rem; border: 1px solid #aac0b4; border-radius: 1rem;
+  color: #173428; background: #fbfcf8; box-shadow: 0 .8rem 3rem #102e2629; overflow: auto;
+}
+#ask-panel::backdrop { background: #15281e55; }
+#ask-panel header, #ask-panel nav { display: flex; align-items: center; gap: .6rem; }
+#ask-panel header { justify-content: space-between; }
+#ask-title { margin: 0; font-weight: 600; font-size: 1.5rem; }
+#ask-close { border: 0; border-radius: 50%; width: 2.5rem; height: 2.5rem; font-size: 1.4rem; cursor: pointer; }
+#ask-panel nav { flex-wrap: wrap; margin: .8rem 0; }
+#ask-panel nav a { color: #20593e; text-decoration: underline; padding: .25rem 0; }
+#ask-log { max-height: 30vh; overflow-y: auto; overflow-wrap: anywhere; }
+#ask-log p { margin: .6rem 0; white-space: pre-wrap; }
+#ask-form { margin-top: .8rem; }
+#ask-form input { box-sizing: border-box; width: 100%; margin: .35rem 0; padding: .65rem; font: inherit; border: 1px solid #8ca699; border-radius: .5rem; }
+#ask-form small { display: block; margin-bottom: .6rem; }
+#ask-status:empty { display: none; }

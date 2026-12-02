@@ -78,3 +78,15 @@ sitemap.xml
 - Command palette navigation, original project and skills rendering, hero portrait, reduced-motion headline and contact validation tested.
 - The contact form's success path was exercised with a mocked provider response during local validation. The site owner later confirmed inbox delivery from the active Formspree setup.
 - No Lighthouse score is claimed. Use Chrome DevTools → Lighthouse once the site is deployed to check real network conditions and optimise any remaining external images.
+
+### Ask Maleesha
+
+The portfolio assistant uses a Cloudflare Worker and Groq. The Worker builds its project context from `projects-data.js` during deployment. Its short education and employment summary lives in `assistant/worker.mjs`. Redeploy the Worker after updating these facts.
+
+1. From the repository, run `cd assistant` and `npx wrangler@4 login` using the Cloudflare account that will own the Worker.
+2. Run `npx wrangler@4 deploy`. Copy the HTTPS Worker URL printed by Wrangler.
+3. Run `npx wrangler@4 secret put GROQ_API_KEY`. Enter the Groq key at the hidden prompt.
+4. Set the content of the `portfolio-chat-endpoint` meta tag in `index.html` to the Worker URL followed by `/chat`. Publish that change on GitHub Pages. If using a custom portfolio domain, update `PORTFOLIO_ORIGIN` in `assistant/wrangler.toml` to match its exact origin and redeploy.
+5. Open Ask Maleesha on the published portfolio and ask how EduMind AI was tested. The published records mention 105 passing pytest tests across 14 modules.
+
+Until an endpoint is set, the panel shows the CV, project and contact shortcuts. During a model outage or rate limit these links stay available. Each chat request includes the current question and at most one previous exchange. The browser keeps this history in memory for the current page session.

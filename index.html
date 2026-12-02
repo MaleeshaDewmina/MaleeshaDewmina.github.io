@@ -55,6 +55,8 @@
   <link rel="stylesheet" href="project-mockups.css?v=3">
   <link rel="stylesheet" href="project-editorial-covers.css?v=2">
   <link rel="stylesheet" href="coursework-polish.css?v=1">
+  <link rel="stylesheet" href="assistant/chat.css">
+  <meta name="portfolio-chat-endpoint" content="">
   <title>Maleesha Perera — Software, Creativity & Curiosity</title>
 </head>
 <body>
@@ -422,5 +424,15 @@
   <script src="portfolio-v3.js?v=5" defer></script>
   <script src="project-mockups.js?v=4" defer></script>
   <script src="project-editorial-covers.js?v=5" defer></script>
+  <button id="ask-launch" type="button" aria-haspopup="dialog" aria-controls="ask-panel" hidden>Ask Maleesha</button>
+  <dialog id="ask-panel" aria-labelledby="ask-title">
+    <header><h2 id="ask-title">Ask Maleesha</h2><button type="button" id="ask-close" aria-label="Close chat">×</button></header>
+    <p>Explore Maleesha’s projects and experience.</p>
+    <nav aria-label="Portfolio shortcuts"><a href="Maleesha_Perera_Modern_Creative_CV.pdf" download>Download CV</a><a href="#projects">View projects</a><a href="#contact">Contact me</a></nav>
+    <div id="ask-log" role="log" aria-label="Conversation"></div>
+    <form id="ask-form"><label for="ask-question">Your question</label><input id="ask-question" required maxlength="500" placeholder="How was EduMind AI tested?"><small>Questions are sent to Groq for an AI-generated reply.</small><button type="submit">Ask</button></form>
+    <p id="ask-status" role="status"></p>
+  </dialog>
+  <script src="assistant/chat.js" defer></script>
 </body>
 </html>
