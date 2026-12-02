@@ -38,7 +38,7 @@
   #ask-panel { inset: auto 0 0; width: 100%; height: min(34rem, 76dvh); border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); }
   #ask-panel::backdrop { background: #17212e40; }
 }
-@media (max-width: 360px) {
+@media (max-width: 600px) {
   #ask-launch { right: .9rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
 }
 
